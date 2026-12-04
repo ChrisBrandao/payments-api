@@ -26,4 +26,19 @@ public class PagamentoController {
     public PagamentoResponse buscarPorId(@PathVariable UUID id) {
         return pagamentoService.buscarPorId(id);
     }
+
+    @PostMapping("/{id}/aprovar")
+    public PagamentoResponse aprovar(@PathVariable UUID id) {
+        return pagamentoService.aprovar(id);
+    }
+
+    @PostMapping("/{id}/recusar")
+    public PagamentoResponse recusar(@PathVariable UUID id) {
+        return pagamentoService.recusar(id);
+    }
+
+    @PostMapping("/{id}/expirar")
+    public PagamentoResponse expirar(@PathVariable UUID id) {
+        return pagamentoService.expirar(id);
+    }
 }
