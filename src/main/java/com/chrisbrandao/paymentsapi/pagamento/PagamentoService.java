@@ -81,7 +81,7 @@ public class PagamentoService {
         celular.setEstoque(celular.getEstoque() - pagamento.getQuantidade());
 
         pagamento.setStatus(StatusPagamento.PAGO);
-        return PagamentoResponse.de(pagamento);
+        return PagamentoResponse.de(pagamentoRepository.saveAndFlush(pagamento));
     }
 
     @Transactional
@@ -90,7 +90,7 @@ public class PagamentoService {
         juntosSeFazClient.executarAcao(pagamento.getIdExterno(), "decline");
         pagamento.setStatus(StatusPagamento.FALHOU);
         pagamento.setMotivoFalha("Pagamento recusado pelo gateway");
-        return PagamentoResponse.de(pagamento);
+        return PagamentoResponse.de(pagamentoRepository.saveAndFlush(pagamento));
     }
 
     @Transactional
@@ -98,7 +98,7 @@ public class PagamentoService {
         Pagamento pagamento = buscarPendente(id);
         juntosSeFazClient.executarAcao(pagamento.getIdExterno(), "expire");
         pagamento.setStatus(StatusPagamento.EXPIRADO);
-        return PagamentoResponse.de(pagamento);
+        return PagamentoResponse.de(pagamentoRepository.saveAndFlush(pagamento));
     }
 
     private Pagamento buscar(UUID id) {
