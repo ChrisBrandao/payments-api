@@ -222,8 +222,6 @@ Usei o **Claude (Anthropic)** como apoio durante o desenvolvimento:
 
 **Como validei**: rodei a aplicação localmente e testei todos os endpoints pelo Swagger e pelo Postman, incluindo os cenários de erro (dados inválidos, id inexistente, sem estoque, aprovar duas vezes) e o fluxo completo criar → aprovar → estoque baixado. Também conferi que o token não aparece em nenhum commit.
 
-Entendo o código entregue e consigo explicar as decisões técnicas.
-
 ## Autor
 
 Christophe Brandão — [GitHub](https://github.com/ChrisBrandao) · [LinkedIn](https://www.linkedin.com/in/christophe-brandao/)
